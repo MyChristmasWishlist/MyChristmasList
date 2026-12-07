@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff1f6">
+<title>My Wishlist | Gift Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap');
+[hidden]{display:none!important}:root{--pink:#fce4ee;--pale:#fff2f7;--paper:#fff;--ink:#28282b;--muted:#626269;--line:#ece5e9;--accent:#4b4146;--shadow:none}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;line-height:1.5}button,input,select{font:inherit}button,select{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d3749c;outline-offset:3px}.wrap{max-width:1190px;margin:auto;padding:0 32px}.nav{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.wordmark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.075em}.navnote{font-size:12px;color:var(--muted);letter-spacing:.09em;text-transform:uppercase}.hero{margin:28px auto 30px;min-height:190px;border-radius:8px;background:#fce4ee;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;padding:40px 24px}.hero-inner{z-index:1}h1{font-family:'Lora',Georgia,'Times New Roman',serif;font-size:clamp(30px,4.5vw,49px);line-height:1.15;letter-spacing:-.035em;font-weight:500;margin:0 0 12px}.intro{color:#575057;margin:0;font-size:15px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:34px 0 16px}h2{font-family:'Lora',Georgia,'Times New Roman',serif;font-size:26px;margin:0;letter-spacing:-.025em;font-weight:500}.sub{font-size:13px;color:var(--muted);margin:4px 0 0}.preview-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#86536a;background:var(--pale);border:1px solid var(--line);padding:5px 10px;border-radius:30px;white-space:nowrap}.filters{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{border:1px solid transparent;background:white;color:var(--muted);border-radius:7px;padding:8px 13px;font-weight:550;font-size:13px;transition:.15s}.tab:hover{background:var(--pale)}.tab.active{background:var(--pink);color:#343034;border-color:#f6d2e1}.tools{display:flex;gap:8px;flex-wrap:wrap}.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:7px;padding:0 10px;color:var(--muted)}.search input{border:0;background:transparent;outline:none;width:130px;padding:9px 0;font-size:13px;color:var(--ink)}.search:focus-within{outline:2px solid #d3749c}.sort{background:white;border:1px solid var(--line);border-radius:7px;color:var(--ink);padding:8px 10px;font-size:13px}.count{font-size:12px;color:var(--muted);margin:15px 0 12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}.item{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}.image{aspect-ratio:1.12;background:#fff4f8;position:relative;display:grid;place-items:center;overflow:hidden}.image img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#fff7fa}.image svg{width:100%;height:100%;display:block}.priority{position:absolute;top:11px;left:11px;border-radius:4px;background:#fffefeee;color:#4e454a;font-size:10px;font-weight:700;padding:5px 9px;box-shadow:0 2px 8px #50263b0d}.content{padding:17px;display:flex;flex-direction:column;flex:1}.category{font-size:10px;font-weight:700;letter-spacing:.14em;color:#656169;text-transform:uppercase;margin-bottom:5px}.name{font-size:16px;line-height:1.3;font-weight:600;margin:0 0 5px}.details{font-size:12px;color:var(--muted);margin:0 0 12px;min-height:18px}.price{font-size:18px;font-weight:700;letter-spacing:-.02em;margin:auto 0 14px}.price small{font-weight:500;font-size:10px;color:var(--muted);letter-spacing:.05em;margin-left:4px}.shop{display:flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;background:#fce4ee;color:#343034;border:1px solid #f7d7e4;border-radius:7px;padding:10px 6px;font-size:13px;font-weight:700;transition:.15s}.shop:hover{background:#f7d3e3}.shop.disabled{background:#fff8fb;color:#946d80;border-color:#f3e7ec;cursor:default}.note{color:var(--muted);font-size:12px;margin:0 0 12px}.empty{grid-column:1/-1;padding:60px 20px;text-align:center;color:var(--muted);background:var(--pale);border-radius:12px}.footer{border-top:1px solid var(--line);margin-top:38px;padding:24px 0 36px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:12px}.footer strong{color:#8b4766;font-weight:600}.sample-note{font-size:12px;color:var(--muted);margin:17px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:680px){.wrap{padding:0 17px}.nav{height:60px}.navnote{font-size:10px}.hero{margin:18px auto 24px;min-height:155px;padding:35px 15px}.intro{font-size:13px}.section-head{margin-top:24px}h2{font-size:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.content{padding:12px}.name{font-size:14px}.details{font-size:11px}.price{font-size:16px}.shop{font-size:12px}.filters{gap:10px}.tab{padding:7px 10px}.tools{width:100%}.search{flex:1}.search input{width:100%;min-width:0}.footer{flex-direction:column;gap:5px}.preview-label{font-size:10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.image{background:#fff;aspect-ratio:1/1.1}.image img{background:#fff;padding:14px}.image>span:not(.priority){font-size:12px;color:var(--muted);text-align:center;padding:16px}.details{font-weight:600;color:#4b4146}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.image img{padding:7px}}
+</style>
+</head>
+<body><header class="wrap"><nav class="nav" aria-label="Wishlist header"><div class="wordmark">THE WISHLIST</div><div class="navnote">Holiday gift guide · 2026</div></nav></header>
+<main class="wrap"><section class="hero"><div class="hero-inner"><h1>My Christmas Wishlist</h1><p class="intro">Gift ideas, sizes, colours and shopping links, all in one place.</p></div></section>
+<section aria-labelledby="collection-title"><div class="section-head"><div><h2 id="collection-title">Wishlist items</h2><p class="sub">Browse by category or price.</p></div><span class="preview-label" id="previewLabel">Wishlist</span></div><div class="filters"><div class="tabs" id="tabs" aria-label="Filter by category"></div><div class="tools"><label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only">Search items</span><input id="search" type="search" placeholder="Search items"></label><label class="sr-only" for="sort">Sort items</label><select class="sort" id="sort"><option value="featured">Sort: Original order</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></div></div><p class="count" id="count" aria-live="polite"></p><div class="grid" id="grid"></div><p class="sample-note" id="sampleNote">Prices checked December 7, 2026. Prices and availability may change. Images load from retailer websites; use the product links for exact details.</p></section>
+<footer class="footer"><span>Thank you for thinking of me.</span><span>All prices in CAD · Availability may change</span></footer></main>
+<script>
+// Wishlist products. Prices checked December 7, 2026; verify at checkout.
+const products = [
+  {
+    "name": "The Super Puff™ Shorty – cliMATTE™",
+    "brand": "Aritzia",
+    "category": "Clothing",
+    "details": "Black · Size M",
+    "price": null,
+    "url": "https://www.aritzia.com/en/product/the-super-puff%E2%84%A2-shorty/126465.html?color=1274",
+    "image": "https://assets.aritzia.com/image/upload/c_crop%2Car_1920%3A2623%2Cg_south/q_auto%2Cf_auto%2Cdpr_auto/f25_a05_124938_1274_off_a",
+    "imageNote": "Reference photo of black Shorty; confirm exact version on product page."
+  },
+  {
+    "name": "Fits Everybody Lace Cami Bodysuit",
+    "brand": "SKIMS",
+    "category": "Clothing",
+    "details": "Onyx · Size M",
+    "price": 120,
+    "url": "https://skims.com/en-ca/products/fits-everybody-lace-cami-bodysuit-onyx",
+    "image": "https://skims.imgix.net/s/files/1/0259/5448/4284/products/SKIMS-BODYSUIT-BD-THG-2693-ONX_409519b7-d28c-4d64-af0b-6f2d41dc9b09.jpg?auto=format&dpr=5&ixlib=react-9.10.0&q=20&v=1685752452&w=600"
+  },
+  {
+    "name": "Pocket Blush",
+    "brand": "rhode · Sephora",
+    "category": "Beauty",
+    "details": "Sleepy Girl · Soft mauve",
+    "price": 38,
+    "url": "https://www.sephora.com/ca/en/product/pocket-blush-P517483?skuId=2895845&icid2=products%20grid:p517483:product",
+    "image": "https://www.sephora.com/productimages/sku/s2895845-main-zoom.jpg?imwidth=315"
+  },
+  {
+    "name": "Dew Blush Liquid Cream Blush",
+    "brand": "Saie · Sephora",
+    "category": "Beauty",
+    "details": "Chilly · Mauve",
+    "price": 39,
+    "url": "https://www.sephora.com/ca/en/product/saie-dew-blush-liquid-cheek-blush-P469825?skuId=2564722&icid2=products%20grid:p469825:product",
+    "image": "https://www.sephora.com/productimages/sku/s2564722-main-zoom.jpg?imwidth=315"
+  },
+  {
+    "name": "AirPods Pro 3",
+    "brand": "Apple",
+    "category": "Technology",
+    "details": "White · 3rd generation",
+    "price": 329,
+    "url": "https://www.apple.com/ca/airpods-pro/",
+    "image": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/airpods-pro-compare-202509?.v=ZnlNck16RHdFMkxPbVgyckcxQ295SWM5dW4ramo4RThZRWNFZVlDZWt2eWVJSDByU2tYV1Z4NFlUcXB5aTNyak1ySFlEMWZsaHZ3bk91K3Q3TFkySTQ2WjliOWFwaXZhT05WYkFaRnhkbFE&fmt=png-alpha&hei=500&wid=420"
+  },
+  {
+    "name": "London Hoops",
+    "brand": "EVRYJEWELS",
+    "category": "Jewelry",
+    "details": "Gold · Waterproof (18K gold plating)",
+    "price": null,
+    "url": "https://evryjewels.com/products/london-hoops",
+    "image": "https://evryjewels.com/cdn/shop/files/Codex_Image_Sep_21_2026_02_03_59_PM_0f716c10-cc38-469d-8ac0-57b2d1de9c6c.png?v=1790014379&width=2048",
+    "note": "Available in 35 mm or 41 mm; preferred size not yet specified."
+  }
+];
+const preview = false;
+const art = {};
+const grid=document.getElementById('grid'),tabs=document.getElementById('tabs'),search=document.getElementById('search'),sort=document.getElementById('sort');
+let category='All items';
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function safeUrl(s){try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function drawTabs(){tabs.replaceChildren();for(const cat of ['All items',...new Set(products.map(p=>p.category))]){const b=el('button','tab'+(cat===category?' active':''),cat);b.type='button';b.setAttribute('aria-pressed',cat===category?'true':'false');b.addEventListener('click',()=>{category=cat;drawTabs();render()});tabs.append(b)}}
+function render(){let list=products.filter(p=>(category==='All items'||p.category===category)&&[p.name,p.brand,p.category,p.details,p.priority,p.note].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()));const rank={'Most wanted':0,'Would love':1,'Stocking stuffer':2};if(sort.value==='low')list.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));if(sort.value==='high')list.sort((a,b)=>(b.price??-Infinity)-(a.price??-Infinity));if(sort.value==='priority')list.sort((a,b)=>(rank[a.priority]??3)-(rank[b.priority]??3));document.getElementById('count').textContent=`${list.length} ${list.length===1?'item':'items'}${category==='All items'?'':' · '+category}`;grid.replaceChildren();if(!list.length){grid.append(el('div','empty','No matching gifts. Try another search or category.'));return}for(const p of list){const item=el('article','item'),img=el('div','image');if(art[p.art])img.innerHTML=art[p.art];else img.append(el('span','', 'View product for photo'));if(safeUrl(p.image)){const im=el('img');im.src=safeUrl(p.image);im.alt=p.name;im.loading='lazy';im.addEventListener('error',()=>im.remove());img.append(im)}if(p.priority)img.append(el('span','priority',p.priority));const content=el('div','content');content.append(el('div','category',p.brand+' · '+p.category),el('h3','name',p.name),el('p','details',p.details||''));if(p.imageNote)content.append(el('p','note',p.imageNote));if(p.note)content.append(el('p','note',p.note));const price=el('div','price',p.price==null?'See store':new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',currencyDisplay:'narrowSymbol'}).format(p.price));if(p.price!=null)price.append(el('small','','CAD'));content.append(price);const url=safeUrl(p.url);if(url){const a=el('a','shop','View product ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','View '+p.name+' at the store (opens new tab)');content.append(a)}else{content.append(el('span','shop disabled','Product link coming soon'))}item.append(img,content);grid.append(item)}}
+search.addEventListener('input',render);sort.addEventListener('change',render);document.getElementById('previewLabel').hidden=!preview;document.getElementById('sampleNote').hidden=false;drawTabs();render();
+</script></body></html>
