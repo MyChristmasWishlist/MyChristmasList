@@ -67,7 +67,7 @@ jobs:
           tasks = [(p, key, p[key]) for p in products if p.get('brand') == 'Aritzia' and 'color=36528' in p.get('url','') for key in ('image','imageFallback') if p.get(key)]
           # Use only image identifiers actually present on the exact retailer listing.
           for p in products:
-              if '118435.html?color=24279' not in p.get('url',''):
+              if '118435.html?color=24279' not in p.get('url','') or p.get('image','').startswith('data:image/jpeg;base64,'):
                   continue
               try:
                   request = urllib.request.Request(p['url'], headers={'User-Agent':'Mozilla/5.0', 'Accept':'text/html'})
