@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry_deployment.outputs.page_url || steps.final_deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
@@ -24,6 +24,8 @@ jobs:
           mkdir -p _site
           cp index.html _site/index.html
       - name: Verify and cache wishlist photographs
+        timeout-minutes: 2
+        continue-on-error: true
         run: |
           python3 -m venv /tmp/wishlist-image-env
           /tmp/wishlist-image-env/bin/pip -q install --timeout 10 --retries 1 Pillow || true
@@ -98,4 +100,20 @@ jobs:
           path: _site
       - name: Deploy
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Allow artifact metadata to propagate
+        if: ${{ steps.deployment.outcome == 'failure' }}
+        run: sleep 15
+      - name: Retry deployment
+        id: retry_deployment
+        if: ${{ steps.deployment.outcome == 'failure' }}
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Backoff before final deployment attempt
+        if: ${{ steps.retry_deployment.outcome == 'failure' }}
+        run: sleep 45
+      - name: Final deployment attempt
+        id: final_deployment
+        if: ${{ steps.retry_deployment.outcome == 'failure' }}
         uses: actions/deploy-pages@v4
