@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#FBE5ED"><title>The Wishlist — Christmas 2026</title><meta name="description" content="Christmas wishlist with gift ideas, sizes, colours and retailer links."><style>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#FBE5ED"><title>My Wishlist</title><meta name="description" content="A year-round wishlist for birthdays, Christmas and future gifts, with sizes, colours and retailer links."><style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap');
 :root{--ivory:#FFFCF9;--paper:#fff;--ballet:#FBE5ED;--powder:#F5CDDD;--dusty:#DFA0B8;--pink:#E77FA8;--raspberry:#AE466D;--ink:#262126;--taupe:#8D8085;--muted:#6b5e65;--line:#ebdce3;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--ease:cubic-bezier(.22,.61,.36,1)}
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--ivory);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button,select{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--raspberry);outline-offset:4px}button{touch-action:manipulation}.wrap{width:min(100% - 104px,1320px);margin-inline:auto}.eyebrow,.category,.navnote{font-size:10px;letter-spacing:.19em;text-transform:uppercase;font-weight:600}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.skip{position:fixed;top:10px;left:10px;z-index:99;transform:translateY(-200%);background:white;padding:12px}.skip:focus{transform:none}
@@ -19,12 +19,12 @@ dialog{width:min(90vw,680px);max-height:90vh;border:1px solid var(--line);paddin
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style></head>
 <body><a class="skip" href="#collection">Skip to wishlist</a>
-<header class="site-header"><nav class="nav wrap" aria-label="Main navigation"><a href="#top" class="wordmark">The Wishlist<span style="color:var(--raspberry)">.</span></a><div class="navnote">The holiday edition / 2026</div><a class="navlink" href="#collection">Explore the list <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a></nav></header>
-<main id="top" class="wrap"><section class="hero" aria-labelledby="hero-title"><div class="hero-inner"><p class="eyebrow">The Christmas edit · 2026</p><h1 id="hero-title">My Christmas <em>Wishlist.</em></h1><p class="intro">A thoughtfully collected edit of things I'd love, arranged in order of how much I want them — from highest to lowest priority.</p><a class="cta" href="#collection">Discover the wishlist <span aria-hidden="true">↗</span></a><p class="hero-caption" id="heroCaption"></p></div><div class="hero-art" id="heroArt" aria-label="Selected gifts from the wishlist"></div></section>
+<header class="site-header"><nav class="nav wrap" aria-label="Main navigation"><a href="#top" class="wordmark">The Wishlist<span style="color:var(--raspberry)">.</span></a><div class="navnote">For every occasion</div><a class="navlink" href="#collection">Explore the list <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a></nav></header>
+<main id="top" class="wrap"><section class="hero" aria-labelledby="hero-title"><div class="hero-inner"><p class="eyebrow">The gift edit · Year-round</p><h1 id="hero-title">My <em>Wishlist.</em></h1><p class="intro">A thoughtfully collected edit of things I'd love, arranged in order of how much I want them — from highest to lowest priority.</p><a class="cta" href="#collection">Discover the wishlist <span aria-hidden="true">↗</span></a><p class="hero-caption" id="heroCaption"></p></div><div class="hero-art" id="heroArt" aria-label="Selected gifts from the wishlist"></div></section>
 <div class="edition"><strong>Considered gifts</strong><span class="edition-line"></span><span>All the details, in one place</span><span class="edition-line"></span><span>Winter 2026</span></div>
-<section id="collection" class="collection" aria-labelledby="collection-title"><div class="collection-switch" role="group" aria-label="Wishlist collections"><button type="button" id="christmasTab" aria-pressed="true">Christmas Wishlist</button><button type="button" id="futureTab" aria-pressed="false">Future Wants</button></div><div class="section-head"><div><p class="eyebrow" id="collectionEyebrow">01 / The collection</p><h2 id="collection-title">The <em>gift edit.</em></h2></div><p class="sub" id="collectionDescription">Items are ranked from highest to lowest priority — #1 is what I want most. Filter by category or sort by price; each gift keeps its original priority number.</p><span class="preview-label" id="previewLabel" hidden>Wishlist</span></div>
-<div class="filters"><div class="tabs" id="tabs" aria-label="Filter by category"></div><div class="tools"><label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only">Search items</span><input id="search" type="search" placeholder="Find a gift"></label><label class="sr-only" for="sort">Sort items</label><select class="sort" id="sort"><option value="priority" selected>My priority: Highest first</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></div></div><p class="count" id="count" aria-live="polite"></p><div class="grid" id="grid"></div><p class="sample-note" id="sampleNote">Original prices checked December 7, 2026. Prices and availability may change. Images load from retailer websites; use the product links for exact details.</p></section>
-<section class="closing"><div class="eyebrow">A little note</div><p>Thank you for thinking of me.</p></section><footer class="footer"><span>The Wishlist / Holiday 2026</span><span>All prices in CAD · Availability may change</span><a href="#top">Back to top ↑</a></footer></main>
+<section id="collection" class="collection" aria-labelledby="collection-title"><div class="collection-switch" role="group" aria-label="Wishlist collections"><button type="button" id="christmasTab" aria-pressed="true">Wishlist</button><button type="button" id="futureTab" aria-pressed="false">Future Wants</button></div><div class="section-head"><div><p class="eyebrow" id="collectionEyebrow">01 / The collection</p><h2 id="collection-title">The <em>gift edit.</em></h2></div><p class="sub" id="collectionDescription">Items are ranked from highest to lowest priority — #1 is what I want most. Filter by category or sort by price; each gift keeps its original priority number.</p><span class="preview-label" id="previewLabel" hidden>Wishlist</span></div>
+<div class="filters"><div class="tabs" id="tabs" aria-label="Filter by category"></div><div class="tools"><label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only">Search items</span><input id="search" type="search" placeholder="Find a gift"></label><label class="sr-only" for="sort">Sort items</label><select class="sort" id="sort"><option value="priority" selected>My priority: Highest first</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></div></div><p class="count" id="count" aria-live="polite"></p><div class="grid" id="grid"></div><p class="sample-note" id="sampleNote">Prices are shown in CAD unless otherwise marked. Estimates are based on comparable or regular prices; check the retailer for exact prices, stock, taxes and shipping. Gift amounts and prices for unspecified designs may vary.</p></section>
+<section class="closing"><div class="eyebrow">A little note</div><p>Thank you for thinking of me.</p></section><footer class="footer"><span>The Wishlist / Year-round</span><span>Prices in CAD unless otherwise noted · Availability may change</span><a href="#top">Back to top ↑</a></footer></main>
 <dialog id="previewDialog" aria-labelledby="dialogTitle"><div class="dialog-top"><h2 id="dialogTitle">Product image</h2><button class="close" id="closePreview" type="button" aria-label="Close image preview">×</button></div><img id="dialogImage" class="dialog-image" alt=""><p id="dialogError" class="dialog-error" hidden>Image unavailable. View the retailer's product page for photos.</p><a id="dialogLink" class="dialog-link" target="_blank" rel="noopener noreferrer">View at retailer ↗</a></dialog>
 <script>
 // Wishlist products. Prices checked December 7, 2026; verify at checkout.
@@ -34,11 +34,13 @@ const products = [
     "brand": "Aritzia",
     "category": "Clothing",
     "details": "Black · Size M",
-    "price": null,
+    "price": 275,
     "url": "https://www.aritzia.com/en/product/the-super-puff%E2%84%A2-shorty/126465.html?color=1274",
     "image": "https://assets.aritzia.com/image/upload/c_crop%2Car_1920%3A2623%2Cg_south/q_auto:best,f_jpg,w_1400/f25_a05_124938_1274_off_a",
     "imageNote": "Reference photo of black Shorty; confirm exact version on product page.",
-    "imageFallback": "https://assets.aritzia.com/image/upload/c_crop%2Car_1920%3A2623%2Cg_south/q_auto%2Cf_auto%2Cdpr_auto/f25_a05_124938_1274_off_a"
+    "imageFallback": "https://assets.aritzia.com/image/upload/c_crop%2Car_1920%3A2623%2Cg_south/q_auto%2Cf_auto%2Cdpr_auto/f25_a05_124938_1274_off_a",
+    "priceLabel": "Est. $275 CAD",
+    "note": "Regular price for the same style in other colours; exact Black size M price and stock not confirmed. Retailer lists this style at $275–$298 CAD."
   },
   {
     "name": "The Quencher ProTour Flip Straw Tumbler",
@@ -56,12 +58,13 @@ const products = [
     "brand": "Nespresso",
     "category": "Accessories",
     "details": "Green · Large · 540 mL · Reusable tumbler with straw",
-    "price": null,
+    "price": 30,
     "url": "https://www.nespresso.com/ca/en/order/accessories/vertuo/ice-coffee-tumbler",
     "image": "https://www.nespresso.com/shared_res/agility/global/accessories/collection/sku-main-info-product/tumbler-summer23_2x.png?imdensity=1&impolicy=medium&imwidth=1200",
     "imageNote": "Reference photograph; please choose the green version.",
-    "note": "Comparable Canadian Nespresso 540 mL tumblers cost $30 CAD; exact listing price and stock unverified.",
-    "imageFallback": "https://www.nespresso.com/shared_res/agility/global/accessories/collection/sku-main-info-product/tumbler-summer23_2x.png?imdensity=1&impolicy=medium&imwidth=824"
+    "note": "Comparable 540 mL tumblers are $30 CAD at Nespresso Canada; exact green variant price and availability not confirmed.",
+    "imageFallback": "https://www.nespresso.com/shared_res/agility/global/accessories/collection/sku-main-info-product/tumbler-summer23_2x.png?imdensity=1&impolicy=medium&imwidth=824",
+    "priceLabel": "Est. $30 CAD"
   },
   {
     "name": "Water Bank Blue Hyaluronic Intensive Moisturizer",
@@ -102,7 +105,8 @@ const products = [
     "price": null,
     "url": "https://strawberrymilkmob.com/products/bondi-top?variant=55202742305137",
     "image": "https://strawberrymilkmob.com/cdn/shop/files/72B492CC-1F19-4865-A599-10411CF3B94C.jpg?v=1749845698&width=1445",
-    "note": "Retailer lists $32 USD. Confirm Canadian price and XL availability at checkout."
+    "note": "Retailer lists $32 USD. Canadian checkout total and XL availability may vary.",
+    "priceLabel": "$32 USD"
   },
   {
     "name": "Bondi Bottom",
@@ -111,8 +115,9 @@ const products = [
     "details": "Multicolour floral · Size M",
     "price": null,
     "url": "https://strawberrymilkmob.com/products/bondi-bottom?variant=55282172625265",
-    "note": "Matching Bondi Top in size XL. Retailer lists $32 USD; Canadian price and size availability unverified.",
-    "image": "https://strawberrymilkmob.com/cdn/shop/files/B9E28F77-378D-4B5A-9B94-0FD447DE99BB_1445x.jpg?v=1749845698"
+    "note": "Matching Bondi Top. Retailer lists $32 USD; Canadian checkout total and size M availability may vary.",
+    "image": "https://strawberrymilkmob.com/cdn/shop/files/B9E28F77-378D-4B5A-9B94-0FD447DE99BB_1445x.jpg?v=1749845698",
+    "priceLabel": "$32 USD"
   },
   {
     "name": "Beste™ No. 9 Jelly Cleanser",
@@ -145,7 +150,8 @@ const products = [
     "price": null,
     "url": "https://evryjewels.com/products/london-hoops",
     "image": "https://evryjewels.com/cdn/shop/files/Codex_Image_Sep_21_2026_02_03_59_PM_0f716c10-cc38-469d-8ac0-57b2d1de9c6c.png?v=1790014379&width=2048",
-    "note": "Available in 35 mm or 41 mm; preferred size not yet specified."
+    "note": "Waterproof version listed at $9.99 (comparison value $19.99); currency, exact gold finish and size price at checkout unconfirmed. Either 35 mm or 41 mm.",
+    "priceLabel": "$9.99 listed"
   },
   {
     "name": "Queen's Flex Dollars",
@@ -156,7 +162,8 @@ const products = [
     "url": "https://queens-university-dining.myshopify.com/collections/flex-dollars",
     "image": "https://queens-university-dining.myshopify.com/cdn/shop/files/CampusMarket-CarePackageImages-Jan2023-08.jpg?v=1701978253",
     "imageNote": "Official $100 Flex Dollars illustration; any listed denomination is welcome.",
-    "note": "Gift options: $25, $50, $100 or $200 CAD. Enter recipient details privately at checkout; no student information is listed here."
+    "note": "Available gift amounts: $25, $50, $100 or $200 CAD. Enter recipient details privately at checkout.",
+    "priceLabel": "$25–$200 CAD"
   },
   {
     "name": "Any Jellycat",
@@ -166,7 +173,8 @@ const products = [
     "price": null,
     "url": "https://us.jellycat.com/",
     "image": "https://baseec-img-mng.akamaized.net/images/user/logo/81f21b66685f46e2fe3643864359f3ce.jpg?im=Resize%2Cwidth%3D1200%2Cheight%3D1200%2Caspect%3Dfit%2Ctype%3Dnormal%3BCrop%2Cwidth%3D1200%2Cheight%3D1200%2Cgravity%3DCenter%2CallowExpansion&imformat=generic&q=90",
-    "note": "Any Jellycat soft toy is welcome."
+    "note": "Any Jellycat soft toy is welcome; price depends on size and design.",
+    "priceLabel": "Varies by design"
   },
   {
     "name": "Starbucks Gift Card",
@@ -176,7 +184,8 @@ const products = [
     "price": null,
     "url": "https://www.starbucks.ca/gift",
     "image": "https://media.sodagift.com/img/image/689904676797112-600x600.png",
-    "imageNote": "$25 card shown as a reference only; any amount is welcome."
+    "imageNote": "$25 card shown as a reference only; any amount is welcome.",
+    "priceLabel": "Any amount (CAD)"
   },
   {
     "name": "Scottie the Highland Cow",
@@ -186,7 +195,8 @@ const products = [
     "price": null,
     "url": "https://givehugz.co/collections/shop-hugz/products/scottie-the-highland-cow",
     "image": "https://givehugz.co/cdn/shop/files/White_Highland_Tube.jpg?v=1770796142&width=2000",
-    "note": "Retailer lists $59.99; Canadian currency and shipping cost not verified."
+    "note": "Retailer lists $59.99 USD; Canadian checkout total and shipping may vary.",
+    "priceLabel": "$59.99 USD"
   },
   {
     "name": "BUTTER Tumbler Tank",
@@ -207,15 +217,16 @@ const products = [
     "brand": "Aritzia",
     "category": "Clothing",
     "details": "Panorama Blue · Size L",
-    "price": null,
+    "price": 85,
     "url": "https://www.aritzia.com/en/product/cozy-sweatfleece-perfect-hoodie/116209.html?color=36528",
-    "note": "Matching sweatpants also on the wishlist. Price and stock not verified.",
+    "note": "Regular price for the same style in other colours; Panorama Blue size L price and stock not confirmed. Matching sweatpants also on wishlist.",
     "image": "https://assets.aritzia.com/image/upload/c_crop%2Car_1920%3A2623%2Cg_south/q_auto:best,f_jpg,w_1400/s26_a03_116209_36528_on_b",
     "imageNote": "Aritzia product photos in the selected Panorama Blue shade.",
     "imageFallback": "https://assets.aritzia.com/image/upload/c_crop%2Car_1920%3A2623%2Cg_south/q_auto%2Cf_auto%2Cdpr_auto/s26_a03_116209_36528_off_a",
     "imageAlternatives": [
       "https://assets.aritzia.com/image/upload/c_crop%2Car_1920%3A2623%2Cg_south/q_auto%2Cf_auto%2Cdpr_auto/s26_a03_116209_36528_on_b"
-    ]
+    ],
+    "priceLabel": "Est. $85 CAD"
   },
   {
     "name": "BUTTER Tumbler Tank",
@@ -244,26 +255,28 @@ const products = [
     "brand": "Aritzia · Golden",
     "category": "Clothing",
     "details": "Jazz Blue · Size 6 · 5-inch inseam",
-    "price": null,
+    "price": 58,
     "url": "https://www.aritzia.com/en/product/butter-cheeky-infinite-hi-rise-5%22-short/124787.html?color=30397",
     "image": "https://assets.aritzia.com/image/upload/c_crop%2Car_1920%3A2623%2Cg_south/q_auto:best,f_jpg,w_1400/f25_a26_124787_30397_off_a",
-    "note": "Exact Jazz Blue product photograph from the retailer listing. Price and size 6 availability not confirmed.",
-    "imageFallback": "https://assets.aritzia.com/image/upload/c_crop%2Car_1920%3A2623%2Cg_south/q_auto%2Cf_auto%2Cdpr_auto/f25_a26_124787_30397_off_a"
+    "note": "Regular price for the same style in other colours; Jazz Blue size 6 price and stock not confirmed.",
+    "imageFallback": "https://assets.aritzia.com/image/upload/c_crop%2Car_1920%3A2623%2Cg_south/q_auto%2Cf_auto%2Cdpr_auto/f25_a26_124787_30397_off_a",
+    "priceLabel": "Est. $58 CAD"
   },
   {
     "name": "Cozy Sweatfleece Mega Flutter™ Sweatpant",
     "brand": "Aritzia",
     "category": "Clothing",
     "details": "Panorama Blue · Size L · Matches Perfect Hoodie",
-    "price": null,
+    "price": 78,
     "url": "https://www.aritzia.com/en/product/cozy-sweatfleece-mega-flutter%E2%84%A2-sweatpant/133331061.html?color=36528",
     "image": "https://assets.aritzia.com/image/upload/c_crop%2Car_1920%3A2623%2Cg_south/q_auto:best,f_jpg,w_1400/s26_a06_133331_33925_on_a",
     "imageNote": "Light-blue Mega Flutter style reference; exact Panorama Blue sweatpant photo unavailable. Order Panorama Blue, colour 36528, to match the hoodie.",
-    "note": "High-rise, wide flutter leg with finished hem. Other colour listings show regular price $78 CAD; exact selected variant price and Large availability not verified.",
+    "note": "Regular price for the same style in other colours; Panorama Blue size L price and stock not confirmed.",
     "imageFallback": "https://assets.aritzia.com/image/upload/c_crop%2Car_1920%3A2623%2Cg_south/q_auto%2Cf_auto%2Cdpr_auto/s26_a06_133432_32509_on_a",
     "imageAlternatives": [
       "https://assets.aritzia.com/image/upload/c_crop%2Car_1920%3A2623%2Cg_south/q_auto%2Cf_auto%2Cdpr_auto/s26_a06_133331_33925_on_a"
-    ]
+    ],
+    "priceLabel": "Est. $78 CAD"
   },
   {
     "name": "Brooklyn Shoulder Bag 34",
@@ -308,7 +321,7 @@ const art = {};
 const dialog=document.getElementById('previewDialog'),dialogImage=document.getElementById('dialogImage'),dialogError=document.getElementById('dialogError'),dialogLink=document.getElementById('dialogLink');
 function showPreview(p){document.getElementById('dialogTitle').textContent=p.name;dialogError.hidden=true;dialogImage.hidden=false;dialogImage.alt=p.name;dialogImage.onerror=()=>{dialogImage.hidden=true;dialogError.hidden=false};dialogImage.src=photoUrl(p.image);const url=safeUrl(p.url);dialogLink.hidden=!url;if(url)dialogLink.href=url;dialog.showModal()}
 document.getElementById('closePreview').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close()}});
-function buildHero(){const host=document.getElementById('heroArt');const featured=christmasProducts.filter(p=>photoUrl(p.image)).slice(0,3);host.replaceChildren();for(const p of featured){const a=el('a','hero-photo');a.href='#collection';a.setAttribute('aria-label','Find '+p.name+' in the wishlist');const im=el('img');im.alt=p.name;im.referrerPolicy='no-referrer';const sources=[...new Set([p.image,p.imageFallback,...(p.imageAlternatives||[])].map(photoUrl).filter(Boolean))];let sourceIndex=0;im.addEventListener('error',()=>{sourceIndex++;if(sourceIndex<sources.length){im.src=sources[sourceIndex];return}im.remove();a.append(el('span','photo-fallback',p.name))});im.src=sources[0];a.append(im);a.addEventListener('click',()=>{switchCollection('christmas');search.value=p.name;render()});host.append(a)}host.append(el('span','hero-index','The edit / 01'));document.getElementById('heroCaption').textContent=christmasProducts.length+' selected '+(christmasProducts.length===1?'gift':'gifts')+' · Curated for Christmas';}
+function buildHero(){const host=document.getElementById('heroArt');const featured=christmasProducts.filter(p=>photoUrl(p.image)).slice(0,3);host.replaceChildren();for(const p of featured){const a=el('a','hero-photo');a.href='#collection';a.setAttribute('aria-label','Find '+p.name+' in the wishlist');const im=el('img');im.alt=p.name;im.referrerPolicy='no-referrer';const sources=[...new Set([p.image,p.imageFallback,...(p.imageAlternatives||[])].map(photoUrl).filter(Boolean))];let sourceIndex=0;im.addEventListener('error',()=>{sourceIndex++;if(sourceIndex<sources.length){im.src=sources[sourceIndex];return}im.remove();a.append(el('span','photo-fallback',p.name))});im.src=sources[0];a.append(im);a.addEventListener('click',()=>{switchCollection('christmas');search.value=p.name;render()});host.append(a)}host.append(el('span','hero-index','The edit / 01'));document.getElementById('heroCaption').textContent=christmasProducts.length+' selected '+(christmasProducts.length===1?'gift':'gifts')+' · For birthdays and beyond';}
 
 const grid=document.getElementById('grid'),tabs=document.getElementById('tabs'),search=document.getElementById('search'),sort=document.getElementById('sort');
 let category='All items';
@@ -316,12 +329,12 @@ let collection='christmas';
 const christmasProducts=products.filter(p=>p.collection!=='future');
 const futureProducts=products.filter(p=>p.collection==='future');
 function activeProducts(){return collection==='future'?futureProducts:christmasProducts}
-function switchCollection(next){collection=next;category='All items';search.value='';sort.value='priority';const future=next==='future';document.getElementById('christmasTab').setAttribute('aria-pressed',String(!future));document.getElementById('futureTab').setAttribute('aria-pressed',String(future));document.getElementById('collectionEyebrow').textContent=future?'02 / For another day':'01 / The collection';document.getElementById('collection-title').innerHTML=future?'Future <em>wants.</em>':'The <em>gift edit.</em>';document.getElementById('collectionDescription').textContent=future?'Handbags I love for the future. These are separate from my Christmas priorities.':'Items are ranked from highest to lowest priority — #1 is what I want most. Filter by category or sort by price; each gift keeps its original priority number.';sort.options[0].textContent=future?'Original order':'My priority: Highest first';drawTabs();render()}
+function switchCollection(next){collection=next;category='All items';search.value='';sort.value='priority';const future=next==='future';document.getElementById('christmasTab').setAttribute('aria-pressed',String(!future));document.getElementById('futureTab').setAttribute('aria-pressed',String(future));document.getElementById('collectionEyebrow').textContent=future?'02 / For another day':'01 / The collection';document.getElementById('collection-title').innerHTML=future?'Future <em>wants.</em>':'The <em>gift edit.</em>';document.getElementById('collectionDescription').textContent=future?'Handbags I love for the future. These are separate from my main wishlist priorities.':'Items are ranked from highest to lowest priority — #1 is what I want most. Filter by category or sort by price; each gift keeps its original priority number.';sort.options[0].textContent=future?'Original order':'My priority: Highest first';drawTabs();render()}
 document.getElementById('christmasTab').addEventListener('click',()=>switchCollection('christmas'));document.getElementById('futureTab').addEventListener('click',()=>switchCollection('future'));
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function safeUrl(s){if(typeof s!=='string'||!s.trim())return '';try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function photoUrl(s){if(typeof s==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s))return s;if(typeof s==='string'&&/^images\/wishlist-[a-f0-9]{16}\.(jpg|png|webp|gif|avif)$/.test(s))return new URL(s,document.baseURI).href;return safeUrl(s)}
 function drawTabs(){tabs.replaceChildren();for(const cat of ['All items',...new Set(activeProducts().map(p=>p.category))]){const b=el('button','tab'+(cat===category?' active':''),cat);b.type='button';b.setAttribute('aria-pressed',cat===category?'true':'false');b.addEventListener('click',()=>{category=cat;drawTabs();tabs.querySelector('.active')?.focus();render()});tabs.append(b)}}
-function render(){let list=activeProducts().filter(p=>(category==='All items'||p.category===category)&&[p.name,p.brand,p.category,p.details,p.priority,p.note].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()));if(sort.value==='low')list.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));if(sort.value==='high')list.sort((a,b)=>(b.price??-Infinity)-(a.price??-Infinity));if(sort.value==='priority')list.sort((a,b)=>products.indexOf(a)-products.indexOf(b));document.getElementById('count').textContent=`${list.length} ${list.length===1?'item':'items'}${category==='All items'?'':' · '+category}`;grid.replaceChildren();if(!list.length){grid.append(el('div','empty','No matching gifts. Try another search or category.'));return}for(const [i,p] of list.entries()){const item=el('article','item'),img=el('div','image');item.style.setProperty('--i',Math.min(i,8));if(art[p.art])img.innerHTML=art[p.art];else img.append(el('span','', 'View product for photo'));if(photoUrl(p.image)){const im=el('img');im.alt=p.name;im.loading='lazy';im.referrerPolicy='no-referrer';const zoom=el('button','zoom','+');zoom.type='button';zoom.setAttribute('aria-label','Enlarge image of '+p.name);zoom.addEventListener('click',()=>showPreview({...p,image:im.currentSrc||im.src}));const sources=[...new Set([p.image,p.imageFallback,...(p.imageAlternatives||[])].map(photoUrl).filter(Boolean))];let sourceIndex=0;im.addEventListener('error',()=>{sourceIndex++;if(sourceIndex<sources.length){im.src=sources[sourceIndex];return}im.remove();zoom.remove()});im.src=sources[0];img.append(im,zoom)}if(collection==='christmas'){const priorityNumber=christmasProducts.indexOf(p)+1;const priorityLabel=el('span','priority',`#${String(priorityNumber).padStart(2,'0')}`);priorityLabel.setAttribute('aria-label','Wishlist priority '+priorityNumber+' of '+christmasProducts.length);img.append(priorityLabel);}const content=el('div','content');content.append(el('div','category',p.brand+' · '+p.category),el('h3','name',p.name),el('p','details',p.details||''));if(p.imageNote)content.append(el('p','note',p.imageNote));if(p.note)content.append(el('p','note',p.note));const price=el('div','price',p.price==null?'See store':new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',currencyDisplay:'narrowSymbol'}).format(p.price));if(p.price!=null)price.append(el('small','','CAD'));content.append(price);const url=safeUrl(p.url);if(url){const a=el('a','shop','View product ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','View '+p.name+' at the store (opens new tab)');content.append(a)}else{content.append(el('span','shop disabled','Product link coming soon'))}item.append(img,content);grid.append(item)}}
+function render(){let list=activeProducts().filter(p=>(category==='All items'||p.category===category)&&[p.name,p.brand,p.category,p.details,p.priority,p.note].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()));if(sort.value==='low')list.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));if(sort.value==='high')list.sort((a,b)=>(b.price??-Infinity)-(a.price??-Infinity));if(sort.value==='priority')list.sort((a,b)=>products.indexOf(a)-products.indexOf(b));document.getElementById('count').textContent=`${list.length} ${list.length===1?'item':'items'}${category==='All items'?'':' · '+category}`;grid.replaceChildren();if(!list.length){grid.append(el('div','empty','No matching gifts. Try another search or category.'));return}for(const [i,p] of list.entries()){const item=el('article','item'),img=el('div','image');item.style.setProperty('--i',Math.min(i,8));if(art[p.art])img.innerHTML=art[p.art];else img.append(el('span','', 'View product for photo'));if(photoUrl(p.image)){const im=el('img');im.alt=p.name;im.loading='lazy';im.referrerPolicy='no-referrer';const zoom=el('button','zoom','+');zoom.type='button';zoom.setAttribute('aria-label','Enlarge image of '+p.name);zoom.addEventListener('click',()=>showPreview({...p,image:im.currentSrc||im.src}));const sources=[...new Set([p.image,p.imageFallback,...(p.imageAlternatives||[])].map(photoUrl).filter(Boolean))];let sourceIndex=0;im.addEventListener('error',()=>{sourceIndex++;if(sourceIndex<sources.length){im.src=sources[sourceIndex];return}im.remove();zoom.remove()});im.src=sources[0];img.append(im,zoom)}if(collection==='christmas'){const priorityNumber=christmasProducts.indexOf(p)+1;const priorityLabel=el('span','priority',`#${String(priorityNumber).padStart(2,'0')}`);priorityLabel.setAttribute('aria-label','Wishlist priority '+priorityNumber+' of '+christmasProducts.length);img.append(priorityLabel);}const content=el('div','content');content.append(el('div','category',p.brand+' · '+p.category),el('h3','name',p.name),el('p','details',p.details||''));if(p.imageNote)content.append(el('p','note',p.imageNote));if(p.note)content.append(el('p','note',p.note));const price=el('div','price',p.priceLabel||(p.price==null?'See store':new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',currencyDisplay:'narrowSymbol'}).format(p.price)));if(p.price!=null&&!p.priceLabel)price.append(el('small','','CAD'));content.append(price);const url=safeUrl(p.url);if(url){const a=el('a','shop','View product ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','View '+p.name+' at the store (opens new tab)');content.append(a)}else{content.append(el('span','shop disabled','Product link coming soon'))}item.append(img,content);grid.append(item)}}
 search.addEventListener('input',render);sort.addEventListener('change',render);document.getElementById('previewLabel').hidden=!preview;document.getElementById('sampleNote').hidden=false;drawTabs();render();buildHero();
 </script></body></html>
