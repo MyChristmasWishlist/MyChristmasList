@@ -65,6 +65,24 @@ jobs:
               except Exception as err:
                   print('::warning::Photo not cached for ' + p['name'] + ' (' + key + '): ' + str(err))
           tasks = [(p, key, p[key]) for p in products if p.get('brand') == 'Aritzia' and 'color=36528' in p.get('url','') for key in ('image','imageFallback') if p.get(key)]
+          # Use only image identifiers actually present on the exact retailer listing.
+          for p in products:
+              if '118435.html?color=24279' not in p.get('url',''):
+                  continue
+              try:
+                  request = urllib.request.Request(p['url'], headers={'User-Agent':'Mozilla/5.0', 'Accept':'text/html'})
+                  with urllib.request.urlopen(request, timeout=15) as response:
+                      page = response.read(8_000_000).decode('utf-8', errors='replace')
+                  ids = set(re.findall(r'[a-z]\d{2}_a\d{2}_118435_24279_(?:on|off)_[a-z0-9]+', page, flags=re.I))
+                  for asset in sorted(ids, key=lambda s: ('_off_' not in s, not s.endswith('_a'), s))[:4]:
+                      cache((p, 'image', 'https://assets.aritzia.com/image/upload/f_auto,q_auto,w_1000/' + asset))
+                      if p.get('image','').startswith('images/'):
+                          p['imageNote'] = 'Aritzia listing photograph for Ablaze Blue (24279).'
+                          break
+                  if not p.get('image'):
+                      print('::warning::Exact Ablaze Blue tank photo not available from product listing')
+              except Exception as err:
+                  print('::warning::Exact Ablaze Blue tank photo unavailable: ' + str(err))
           with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
               list(pool.map(cache, tasks))
           path.write_text(html[:match.start(1)] + json.dumps(products, ensure_ascii=False, indent=2) + html[match.end(1):], encoding='utf-8')
