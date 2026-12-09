@@ -23,69 +23,75 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
-      - name: Cache Aritzia wishlist photographs
+      - name: Verify and cache wishlist photographs
         run: |
-          python3 - <<'PY'
-          import concurrent.futures, hashlib, json, pathlib, re, urllib.request
+          python3 -m venv /tmp/wishlist-image-env
+          /tmp/wishlist-image-env/bin/pip -q install --timeout 10 --retries 1 Pillow || true
+          /tmp/wishlist-image-env/bin/python - <<'PY'
+          import concurrent.futures, hashlib, io, json, pathlib, re, urllib.request
           from urllib.parse import urlparse
+          try:
+              from PIL import Image
+          except ImportError:
+              Image = None
           path = pathlib.Path('_site/index.html')
           html = path.read_text(encoding='utf-8')
           match = re.search(r'const products = (\[[\s\S]*?\n\]);', html)
-          if not match:
-              raise SystemExit('Product data not found')
           products = json.loads(match.group(1))
           output = pathlib.Path('_site/images')
           output.mkdir(exist_ok=True)
-          def cache(task):
-              p, key, url = task
-              try:
-                  if urlparse(url).hostname != 'assets.aritzia.com':
-                      return
-                  request = urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0', 'Accept':'image/jpeg,image/png,image/webp,image/*;q=0.8'})
-                  with urllib.request.urlopen(request, timeout=15) as response:
-                      data = response.read(12_000_001)
-                  if len(data) > 12_000_000 or len(data) < 100:
-                      raise ValueError('Invalid image size')
-                  if data.startswith(b'\xff\xd8\xff'):
-                      ext = 'jpg'
-                  elif data.startswith(b'\x89PNG\r\n\x1a\n'):
-                      ext = 'png'
-                  elif data.startswith(b'RIFF') and data[8:12] == b'WEBP':
-                      ext = 'webp'
-                  elif data.startswith((b'GIF87a', b'GIF89a')):
-                      ext = 'gif'
-                  elif data[4:8] == b'ftyp' and data[8:12] in (b'avif', b'avis'):
-                      ext = 'avif'
-                  else:
-                      raise ValueError('Response is not a supported image')
-                  name = 'wishlist-' + hashlib.sha256(url.encode()).hexdigest()[:16] + '.' + ext
-                  (output / name).write_bytes(data)
-                  p[key] = 'images/' + name
-                  print('Cached:', p['name'], key, len(data), 'bytes')
-              except Exception as err:
-                  print('::warning::Photo not cached for ' + p['name'] + ' (' + key + '): ' + str(err))
-          tasks = [(p, key, p[key]) for p in products if p.get('brand') == 'Aritzia' and 'color=36528' in p.get('url','') for key in ('image','imageFallback') if p.get(key)]
-          # Use only image identifiers actually present on the exact retailer listing.
-          for p in products:
-              if '118435.html?color=24279' not in p.get('url','') or p.get('image','').startswith('data:image/jpeg;base64,'):
-                  continue
-              try:
-                  request = urllib.request.Request(p['url'], headers={'User-Agent':'Mozilla/5.0', 'Accept':'text/html'})
-                  with urllib.request.urlopen(request, timeout=15) as response:
-                      page = response.read(8_000_000).decode('utf-8', errors='replace')
-                  ids = set(re.findall(r'[a-z]\d{2}_a\d{2}_118435_24279_(?:on|off)_[a-z0-9]+', page, flags=re.I))
-                  for asset in sorted(ids, key=lambda s: ('_off_' not in s, not s.endswith('_a'), s))[:4]:
-                      cache((p, 'image', 'https://assets.aritzia.com/image/upload/f_auto,q_auto,w_1000/' + asset))
-                      if p.get('image','').startswith('images/'):
-                          p['imageNote'] = 'Aritzia listing photograph for Ablaze Blue (24279).'
-                          break
-                  if not p.get('image'):
-                      print('::warning::Exact Ablaze Blue tank photo not available from product listing')
-              except Exception as err:
-                  print('::warning::Exact Ablaze Blue tank photo unavailable: ' + str(err))
-          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-              list(pool.map(cache, tasks))
-          path.write_text(html[:match.start(1)] + json.dumps(products, ensure_ascii=False, indent=2) + html[match.end(1):], encoding='utf-8')
+          def fetch(url):
+              if urlparse(url).scheme != 'https':
+                  return None
+              req = urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0', 'Accept':'image/jpeg,image/png,image/webp,image/*;q=0.8'})
+              with urllib.request.urlopen(req, timeout=12) as response:
+                  data = response.read(15_000_001)
+              if not 100 < len(data) <= 15_000_000:
+                  raise ValueError('Invalid image size')
+              if Image:
+                  with Image.open(io.BytesIO(data)) as im:
+                      im.load()
+                      width, height = im.size
+                      ext = {'JPEG':'jpg','PNG':'png','WEBP':'webp','GIF':'gif','AVIF':'avif'}.get(im.format)
+                      if not ext or min(width,height)<100:
+                          raise ValueError('Unsupported or tiny image')
+              else:
+                  width = height = 0
+                  if data.startswith(b'\xff\xd8\xff'): ext='jpg'
+                  elif data.startswith(b'\x89PNG\r\n\x1a\n'): ext='png'
+                  elif data.startswith(b'RIFF') and data[8:12]==b'WEBP': ext='webp'
+                  elif data.startswith((b'GIF87a',b'GIF89a')): ext='gif'
+                  elif data[4:8]==b'ftyp' and data[8:12] in (b'avif',b'avis'): ext='avif'
+                  else: raise ValueError('Not a browser-compatible image')
+              name = 'wishlist-' + hashlib.sha256(url.encode()).hexdigest()[:16] + '.' + ext
+              (output/name).write_bytes(data)
+              return 'images/'+name,width,height
+          def process(p):
+              original = p.get('image','')
+              if original.startswith('data:image/'):
+                  print('Preserved supplied photo:',p['name'],p.get('details',''))
+                  return
+              candidates = list(dict.fromkeys(u for u in [original,p.get('imageFallback'),*p.get('imageAlternatives',[])] if u))
+              verified = []
+              for url in candidates:
+                  try:
+                      result=fetch(url)
+                      if result:
+                          verified.append(result)
+                          print('Verified:',p['name'],p.get('details',''),result[1], 'x',result[2])
+                  except Exception as err:
+                      print('::warning::Could not validate '+p['name']+' photo: '+str(err))
+              if verified:
+                  verified.sort(key=lambda t:t[1]*t[2],reverse=True)
+                  p['image']=verified[0][0]
+                  p['imageFallback']=verified[1][0] if len(verified)>1 else candidates[0]
+                  p['imageAlternatives']=list(dict.fromkeys([*(t[0] for t in verified[2:]),*candidates]))
+                  print('Selected:',p['name'],p.get('details',''),verified[0][1],'x',verified[0][2])
+              else:
+                  print('::warning::No cached image for '+p['name']+'; browser source and backups retained')
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+              list(pool.map(process,products))
+          path.write_text(html[:match.start(1)]+json.dumps(products,ensure_ascii=False,indent=2)+html[match.end(1):],encoding='utf-8')
           PY
       - uses: actions/upload-pages-artifact@v4
         with:
