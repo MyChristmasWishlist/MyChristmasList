@@ -72,6 +72,18 @@ const products = [
     "giftPreference": "I really like both tumblers — it doesn’t have to be one or the other!"
   },
   {
+    "name": "Nolita Large Nubuck Hobo Shoulder Bag",
+    "brand": "Michael Kors",
+    "category": "Accessories",
+    "details": "Chocolate · Large · 100% nubuck · Gold-tone hardware",
+    "price": 173.4,
+    "url": "https://www.michaelkors.com/ca/en/nolita-large-nubuck-hobo-shoulder-bag/30F4GY5H3T.html?dwvar_30F4GY5H3T_color=0201",
+    "image": "https://assets.michaelkors.com/transform/ECOM_Image_Large/9f45609d-f484-4e5d-861c-32a30419b149/30F4GY5H3T-251-0201_1-tif",
+    "imageFallback": "https://assets.michaelkors.com/transform/ECOM_Image_Large/6107628c-27eb-4b4c-ba9b-2e0a24168d17/30F4GY5H3T-251-0201_2-tif",
+    "note": "Sale price $173.40 CAD (regular $458), checked December 9, 2026. Approx. 40 × 43.8 × 8.9 cm. Adjustable shoulder strap and snap closure.",
+    "futureWish": true
+  },
+  {
     "name": "Water Bank Blue Hyaluronic Intensive Moisturizer",
     "brand": "LANEIGE · Sephora",
     "category": "Beauty",
@@ -363,18 +375,6 @@ const products = [
     "collection": "future"
   },
   {
-    "name": "Nolita Large Nubuck Hobo Shoulder Bag",
-    "brand": "Michael Kors",
-    "category": "Accessories",
-    "details": "Chocolate · Large · 100% nubuck · Gold-tone hardware",
-    "price": 173.4,
-    "url": "https://www.michaelkors.com/ca/en/nolita-large-nubuck-hobo-shoulder-bag/30F4GY5H3T.html?dwvar_30F4GY5H3T_color=0201",
-    "image": "https://assets.michaelkors.com/transform/ECOM_Image_Large/9f45609d-f484-4e5d-861c-32a30419b149/30F4GY5H3T-251-0201_1-tif",
-    "imageFallback": "https://assets.michaelkors.com/transform/ECOM_Image_Large/6107628c-27eb-4b4c-ba9b-2e0a24168d17/30F4GY5H3T-251-0201_2-tif",
-    "note": "Sale price $173.40 CAD (regular $458), checked December 9, 2026. Approx. 40 × 43.8 × 8.9 cm. Adjustable shoulder strap and snap closure.",
-    "collection": "future"
-  },
-  {
     "name": "Jet Set Travel Extra-Large Suede Tote Bag",
     "brand": "Michael Kors",
     "category": "Accessories",
@@ -399,11 +399,11 @@ const grid=document.getElementById('grid'),tabs=document.getElementById('tabs'),
 let category='All items';
 let collection='christmas';
 const christmasProducts=products.filter(p=>p.collection!=='future');
-const futureProducts=products.filter(p=>p.collection==='future');
+const futureProducts=products.filter(p=>p.collection==='future'||p.futureWish===true);
 const stockingProducts=christmasProducts.filter(p=>p.stockingStuffer===true||/^(jewelry|jewellery)$/i.test(p.category));
 const favouriteProducts=christmasProducts.filter(p=>p.favourite===true);
 function activeProducts(){return collection==='future'?futureProducts:collection==='stocking'?stockingProducts:collection==='favourites'?favouriteProducts:christmasProducts}
-function switchCollection(next){collection=next;category='All items';search.value='';sort.value='priority';const future=next==='future',stocking=next==='stocking',favourites=next==='favourites';document.getElementById('topPicksNote').hidden=!(next==='christmas'||favourites);document.getElementById('favouritesTab').setAttribute('aria-pressed',String(favourites));document.getElementById('christmasTab').setAttribute('aria-pressed',String(next==='christmas'));document.getElementById('futureTab').setAttribute('aria-pressed',String(future));document.getElementById('stockingTab').setAttribute('aria-pressed',String(stocking));document.getElementById('collectionEyebrow').textContent=future?'04 / For another day':stocking?'03 / Little gifts':favourites?'01 / My top picks':'02 / The collection';document.getElementById('collection-title').innerHTML=future?'Future <em>wishes.</em>':stocking?'Stocking <em>stuffers.</em>':favourites?'My <em>favourites.</em>':'The <em>gift edit.</em>';document.getElementById('collectionDescription').textContent=future?'Handbags I love for the future. These are separate from my main wishlist priorities.':stocking?'Little gifts from my main wishlist, collected together for easy stocking-stuffer shopping. Numbered separately in this collection; main wishlist priorities stay unchanged.':favourites?'My three most-wanted gifts, highlighted in soft pink.':'Items are ranked from highest to lowest priority — #1 is what I want most. Filter by category or sort by price; each gift keeps its original priority number.';sort.options[0].textContent=future?'Original order':'My priority: Highest first';drawTabs();render()}
+function switchCollection(next){collection=next;category='All items';search.value='';sort.value='priority';const future=next==='future',stocking=next==='stocking',favourites=next==='favourites';document.getElementById('topPicksNote').hidden=!(next==='christmas'||favourites);document.getElementById('favouritesTab').setAttribute('aria-pressed',String(favourites));document.getElementById('christmasTab').setAttribute('aria-pressed',String(next==='christmas'));document.getElementById('futureTab').setAttribute('aria-pressed',String(future));document.getElementById('stockingTab').setAttribute('aria-pressed',String(stocking));document.getElementById('collectionEyebrow').textContent=future?'04 / For another day':stocking?'03 / Little gifts':favourites?'01 / My top picks':'02 / The collection';document.getElementById('collection-title').innerHTML=future?'Future <em>wishes.</em>':stocking?'Stocking <em>stuffers.</em>':favourites?'My <em>favourites.</em>':'The <em>gift edit.</em>';document.getElementById('collectionDescription').textContent=future?'Handbags I love, in order of preference. My favourite bag is also included in my main wishlist.':stocking?'Little gifts from my main wishlist, collected together for easy stocking-stuffer shopping. Numbered separately in this collection; main wishlist priorities stay unchanged.':favourites?'My three most-wanted gifts, highlighted in soft pink.':'Items are ranked from highest to lowest priority — #1 is what I want most. Filter by category or sort by price; each gift keeps its original priority number.';sort.options[0].textContent=future?'Original order':'My priority: Highest first';drawTabs();render()}
 document.getElementById('christmasTab').addEventListener('click',()=>switchCollection('christmas'));document.getElementById('futureTab').addEventListener('click',()=>switchCollection('future'));
 document.getElementById('stockingTab').addEventListener('click',()=>switchCollection('stocking'));
 document.getElementById('favouritesTab').addEventListener('click',()=>switchCollection('favourites'));
